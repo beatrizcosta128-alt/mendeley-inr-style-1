@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-GB">
+<style xmlns="http://purl.org" version="1.0" class="in-text" default-locale="en-GB">
   <info>
     <title>International Nursing Review (INR) - Author Date</title>
-    <id>http://www.zotero.org/styles/international-nursing-review-author-date-custom</id>
-    <link href="http://www.zotero.org/styles/international-nursing-review-author-date-custom" rel="self"/>
-    <link href="https://onlinelibrary.wiley.com/journal/14667657" rel="documentation"/>
+    <id>http://zotero.org</id>
+    <link href="http://zotero.org" rel="self"/>
+    <link href="https://wiley.com" rel="documentation"/>
     <author>
       <name>Custom style based on International Nursing Review author guidelines</name>
     </author>
     <category citation-format="author-date"/>
     <summary>Custom Harvard author-date style based on the supplied International Nursing Review guidelines.</summary>
     <updated>2026-12-30T00:00:00+00:00</updated>
-    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+    <rights license="http://creativecommons.org">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
   </info>
 
   <macro name="author">
@@ -21,6 +21,17 @@
       <substitute>
         <names variable="editor"/>
         <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <macro name="author-short">
+    <names variable="author">
+      <name form="short" and="text" delimiter=", "/>
+      <et-al font-style="italic"/>
+      <substitute>
+        <names variable="editor"/>
+        <text variable="title" form="short"/>
       </substitute>
     </names>
   </macro>
@@ -61,7 +72,7 @@
     </sort>
     <layout prefix="(" suffix=")" delimiter="; ">
       <group delimiter=" ">
-        <text macro="author" form="short"/>
+        <text macro="author-short"/>
         <text macro="issued"/>
       </group>
     </layout>
@@ -73,23 +84,25 @@
       <key macro="issued"/>
       <key variable="title"/>
     </sort>
-    <layout>
-      <group delimiter=" ">
-        <text macro="author"/>
-        <text macro="issued" prefix="(" suffix=")"/>
+    <layout suffix=".">
+      <group delimiter=". " suffix=". ">
+        <group delimiter=" ">
+          <text macro="author"/>
+          <text macro="issued" prefix="(" suffix=")"/>
+        </group>
         <text macro="title"/>
       </group>
       <choose>
         <if type="article-journal">
-          <group delimiter=" ">
+          <group delimiter=" " suffix=". ">
             <text macro="container"/>
             <text variable="volume" font-weight="bold"/>
             <text variable="page" prefix=": "/>
           </group>
-          <text variable="DOI" prefix="https://doi.org/"/>
+          <text variable="DOI" prefix="https://doi.org"/>
         </if>
         <else-if type="book">
-          <group delimiter=". ">
+          <group delimiter=". " suffix=". ">
             <text variable="edition"/>
             <text variable="publisher"/>
             <text variable="publisher-place"/>
@@ -97,17 +110,19 @@
           <text variable="URL"/>
         </else-if>
         <else-if type="chapter">
-          <group delimiter=". ">
+          <group delimiter=". " suffix=". ">
             <text variable="container-title" font-style="italic" prefix="In: "/>
             <text variable="publisher"/>
             <text variable="publisher-place"/>
             <text variable="page" prefix="pp. "/>
           </group>
-          <text variable="DOI" prefix="https://doi.org/"/>
+          <text variable="DOI" prefix="https://doi.org"/>
         </else-if>
         <else>
-          <text variable="DOI" prefix="https://doi.org/"/>
-          <text macro="access"/>
+          <group delimiter=". ">
+            <text variable="DOI" prefix="https://doi.org"/>
+            <text macro="access"/>
+          </group>
         </else>
       </choose>
     </layout>
