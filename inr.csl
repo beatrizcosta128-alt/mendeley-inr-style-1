@@ -6,10 +6,11 @@
     <link href="https://githubusercontent.com" rel="self"/>
     <link href="https://wiley.com" rel="documentation"/>
     <author>
-      <name>Custom style based on International Nursing Review author guidelines</name>
+      <name>Custom INR Style</name>
     </author>
     <category citation-format="author-date"/>
-    <summary>Custom Harvard author-date style based on the supplied International Nursing Review guidelines.</summary>
+    <category field="medicine"/>
+    <summary>Custom Harvard author-date style based on International Nursing Review guidelines.</summary>
     <updated>2026-12-30T00:00:00+00:00</updated>
     <rights license="http://creativecommons.org">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
   </info>
